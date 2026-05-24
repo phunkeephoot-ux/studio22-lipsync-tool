@@ -96,9 +96,10 @@ async def _run_generation(args) -> None:
             sys.exit(1)
 
     api_key = os.environ.get("HIGGSFIELD_API_KEY", "")
-    if not api_key:
+    if not api_key and not args.dry_run:
         print("❌ HIGGSFIELD_API_KEY environment variable not set.")
         print("   Get your key at https://higgsfield.ai")
+        print("   Tip: run with --dry-run to preview all prompts without an API key.")
         sys.exit(1)
 
     if args.type not in GENRE_PROFILES:
@@ -134,11 +135,20 @@ async def _run_generation(args) -> None:
     prompts = engine.build_prompts(analysis, segments, args.type)
 
     if args.dry_run:
-        print(f"\n--- DRY RUN: first prompt ---")
-        print(f"Positive: {prompts[0].positive_prompt[:300]}")
-        print(f"Negative: {prompts[0].negative_prompt}")
-        print(f"Motion bucket: {prompts[0].motion_bucket}")
-        print("\n[Dry run complete — no API calls made]\n")
+        print(f"\n{'─'*70}")
+        print(f"  DRY RUN — {len(prompts)} clip prompts for Nano Banana Pro 2")
+        print(f"{'─'*70}\n")
+        for p in prompts:
+            peak_tag = " 🔥 PEAK" if any(
+                kw.lower()[:10] in p.positive_prompt.lower()
+                for kw in ["explosive", "burst", "throws", "maximum"]
+            ) else ""
+            print(f"Clip {p.segment_index+1:02d} [{p.start:.1f}s – {p.end:.1f}s]  "
+                  f"bucket={p.motion_bucket}{peak_tag}")
+            print(f"  ▶ {p.positive_prompt[:200]}…")
+            print()
+        print(f"[Dry run complete — {len(prompts)} clips, no API calls made]\n")
+        print(f"To generate for real, set HIGGSFIELD_API_KEY and remove --dry-run")
         return
 
     # 4. Generate
