@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LipSync Tool — Studio 22 Phunkee Phoot</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🎤 LipSync Tool</div>
+    <div class="byline">Studio 22 Phunkee Phoot Productions</div>
+  </header>
+
+  <main>
+
+    <!-- ─── STEP 1: Upload ───────────────────────────────── -->
+    <section class="card" id="step-upload">
+      <h2><span class="step-badge">1</span> Upload Artist Image &amp; Song</h2>
+
+      <div class="upload-row">
+        <!-- Artist image drop zone -->
+        <div class="drop-zone" id="drop-image" tabindex="0" role="button"
+             aria-label="Drop artist photo here">
+          <div class="drop-icon">🖼️</div>
+          <div class="drop-label">Artist Photo</div>
+          <div class="drop-sub">JPG · PNG · WEBP</div>
+          <input type="file" id="input-image" accept="image/*" hidden />
+          <div class="preview-wrap" id="preview-image" hidden>
+            <img id="preview-img" src="" alt="Artist preview" />
+            <button class="clear-btn" id="clear-image">✕</button>
+          </div>
+        </div>
+
+        <!-- Song drop zone -->
+        <div class="drop-zone" id="drop-audio" tabindex="0" role="button"
+             aria-label="Drop song here">
+          <div class="drop-icon">🎵</div>
+          <div class="drop-label">Song File</div>
+          <div class="drop-sub">MP3 · WAV · FLAC · M4A</div>
+          <input type="file" id="input-audio" accept="audio/*" hidden />
+          <div class="audio-info" id="audio-info" hidden>
+            <div class="audio-name" id="audio-name"></div>
+            <div class="audio-bpm">
+              BPM: <strong id="bpm-display">—</strong>
+              <span class="bpm-conf" id="bpm-conf"></span>
+            </div>
+            <div class="audio-dur">Duration: <strong id="dur-display">—</strong></div>
+            <button class="clear-btn" id="clear-audio">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BPM override -->
+      <div class="bpm-override-row">
+        <label for="override-bpm">Override BPM (optional):</label>
+        <input type="number" id="override-bpm" min="40" max="220" step="0.5" placeholder="auto" />
+        <span class="tip">Leave blank to auto-detect</span>
+      </div>
+    </section>
+
+    <!-- ─── STEP 2: Genre ────────────────────────────────── -->
+    <section class="card" id="step-genre">
+      <h2><span class="step-badge">2</span> Song Type</h2>
+      <div class="genre-grid" id="genre-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- ─── STEP 3: Generate ─────────────────────────────── -->
+    <section class="card" id="step-generate">
+      <h2><span class="step-badge">3</span> Generate Lip-Sync Video</h2>
+
+      <div class="generate-summary" id="gen-summary">
+        Select a song type above to see clip estimates.
+      </div>
+
+      <button class="btn-generate" id="btn-generate" disabled>
+        🎬 Generate Music Video
+      </button>
+    </section>
+
+    <!-- ─── PROGRESS ─────────────────────────────────────── -->
+    <section class="card progress-card" id="step-progress" hidden>
+      <h2>⚙️ Generating…</h2>
+      <div class="progress-status" id="progress-status">Starting…</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+      <div class="progress-detail" id="progress-detail"></div>
+      <div class="clip-counter" id="clip-counter"></div>
+    </section>
+
+    <!-- ─── RESULT ───────────────────────────────────────── -->
+    <section class="card result-card" id="step-result" hidden>
+      <h2>✅ Music Video Ready!</h2>
+      <video id="result-video" controls playsinline></video>
+      <div class="result-actions">
+        <a class="btn-download" id="btn-download" href="#" download="lipsync_video.mp4">
+          ⬇ Download MP4
+        </a>
+        <button class="btn-restart" id="btn-restart">🔄 Start Over</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Powered by Nano Banana Pro 2 · Studio 22 Phunkee Phoot Productions · Pine Bluff, AR
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
